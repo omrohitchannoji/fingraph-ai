@@ -345,3 +345,11 @@ Current Git checkpoint: initial implementation commit `c643ffa` pushed to `main`
 - User handles account signup/billing, interactive login/MFA, and any provider terms or model-access forms required by the selected model.
 - User approves the concrete paid resource plan before provisioning; supplies domain ownership/DNS access if a custom domain is desired.
 - Agent prepares infrastructure/deployment configuration, scoped access policies, secret references, release checks and deployment verification. Never put AWS keys or application secrets in chat or Git.
+
+### API and grounding regression task — completed 2026-12-12
+- [x] Added validation checks for blank investigation questions and overlong account identifiers.
+- [x] Added agent grounding checks: finish cannot cite invented alert or path IDs.
+- [x] Expanded PostgreSQL integration coverage for idempotent replay, graph snapshot version stability, new-record rebuild and retrieval-index update after ingestion.
+- [x] Local checks: `13 passed, 2 skipped`; PostgreSQL integration cases skipped because Docker Desktop was unavailable. CI runs against PostgreSQL; this integration run still needs observation there.
+- Windows Python process crashed while the default semantic setting imported native FAISS. Running the unit suite with lexical mode passed; prior semantic API checkpoint remains verified separately.
+- No application runtime behavior changed in this task. Next: monitor CI PostgreSQL integration result; then continue independent evaluation/release work only after the user says continue.

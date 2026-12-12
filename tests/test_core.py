@@ -112,3 +112,20 @@ def test_visualization_ids_do_not_collide(graph):
     identifiers = [item['data']['id'] for item in exported['nodes'] + exported['edges']]
     assert len(identifiers) == len(set(identifiers))
     assert {e['data']['txn_id'] for e in exported['edges']} == set(graph.records)
+
+
+def test_finish_rejects_unobserved_alert_and_path_ids(graph, tmp_path):
+    config = Settings(index_dir=tmp_path, max_agent_steps=1)
+    for field, value in [('alert_ids', ['invented']), ('path_ids', ['invented'])]:
+        provider = ScriptedProvider([('finish', {'status':'evidence_found', field:value})])
+        result = Investigator(graph, Retriever(graph, config), config, provider).run('question')
+        assert result['status'] == 'insufficient_evidence'
+        assert not result['alerts'] and not result['paths']
+
+
+def test_invalid_account_and_empty_query_validation():
+    from app.schema import InvestigationRequest, NeighborsArgs
+    with pytest.raises(ValidationError):
+        InvestigationRequest(query='  ')
+    with pytest.raises(ValidationError):
+        NeighborsArgs(account='x' * 81)
