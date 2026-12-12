@@ -1,0 +1,86 @@
+{
+  "scope": "Synthetic fixture semantic retrieval and history; not live agent or detector accuracy.",
+  "status": {
+    "database": "postgresql",
+    "transactions": 22,
+    "graph_nodes": 49,
+    "snapshot": "888db531664526121eb9d00c13e8fba9329fbcf506f998392c3fec0acf20d83d",
+    "retrieval": "semantic_faiss",
+    "retrieval_warning": null,
+    "extraction": "ready",
+    "agent": "not_configured",
+    "dataset": "synthetic",
+    "stream": "manual/replay ingestion; no external listener running"
+  },
+  "cases": [
+    {
+      "case": "circular",
+      "expected_ids": [
+        "D-C1",
+        "D-C2",
+        "D-C3"
+      ],
+      "returned_ids": [
+        "D-C1",
+        "D-C2",
+        "D-C3"
+      ],
+      "history_roundtrip": true
+    },
+    {
+      "case": "structuring",
+      "expected_ids": [
+        "D-S1",
+        "D-S2",
+        "D-S3"
+      ],
+      "returned_ids": [
+        "D-S1",
+        "D-S2",
+        "D-S3"
+      ],
+      "history_roundtrip": true
+    },
+    {
+      "case": "fan_in",
+      "expected_ids": [
+        "D-I1",
+        "D-I2",
+        "D-I3"
+      ],
+      "returned_ids": [
+        "D-I1",
+        "D-I2",
+        "D-I3"
+      ],
+      "history_roundtrip": true
+    },
+    {
+      "case": "fan_out",
+      "expected_ids": [
+        "D-O1",
+        "D-O2",
+        "D-O3"
+      ],
+      "returned_ids": [
+        "D-O1",
+        "D-O2",
+        "D-O3"
+      ],
+      "history_roundtrip": true
+    },
+    {
+      "case": "lineage",
+      "expected_ids": [
+        "D-P1",
+        "D-P2"
+      ],
+      "returned_ids": [
+        "D-P1",
+        "D-P2"
+      ],
+      "history_roundtrip": true
+    }
+  ],
+  "unauthenticated_history": 401
+}

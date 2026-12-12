@@ -314,7 +314,7 @@ External outages can block live verification while independent local implementat
 ### Git checkpoint workflow (12 December 2026)
 After each completed task: run relevant checks, update this tracker, review the staged diff for secrets/generated data, commit, push to the user-provided GitHub remote, report the commit/push result, and pause. Never force-push or overwrite remote history. If a push fails, retain the local commit and report the blocker. The initial checkpoint includes the new implementation in progress; a committed component is not automatically a verified or finished component.
 
-Current Git checkpoint: preparing the first local commit of the new implementation. Remote URL is pending from the user. Historical hackathon files remain local and in the recovery archive; this checkpoint tracks only the supported application and its planning/deployment files.
+Current Git checkpoint: initial implementation commit `c643ffa` pushed to `main` at https://github.com/omrohitchannoji/fingraph-ai. Historical hackathon files remain local and in the recovery archive; this checkpoint tracks only the supported application and its planning/deployment files.
 
 ### Task overview
 1. Baseline/configuration: baseline preserved; core config added; dependency/release hardening remains.
@@ -323,10 +323,25 @@ Current Git checkpoint: preparing the first local commit of the new implementati
 4. NetworkX: construction, temporal paths and incoming neighbors tested; scale/coverage checks remain.
 5. Entity enrichment: spaCy installed and source-span checks passed; Bedrock extraction and resolution coverage remain.
 6. Semantic retrieval: model downloaded, FAISS search and persisted reload verified; update/rebuild coverage remains.
-7. Hybrid GraphRAG: integrated and account scoping regression-tested; semantic API/UI verification is next.
+7. Hybrid GraphRAG: integrated and account scoping regression-tested; five semantic API exploration cases and lineage UI verified.
 8. Risk tools: windowed patterns implemented and fixture-tested; threshold configuration and evaluation expansion remain.
 9. Bedrock agent: bounded tool loop implemented and simulated tests passed; live model configuration/testing remains.
 10. Grounding/history: source-derived evidence and PostgreSQL history implemented; broader claim/abstention tests remain.
-11. React/API: build and lexical browser flow verified; semantic end-to-end verification remains.
+11. React/API: build, lexical browser flow, semantic API cases and semantic lineage browser flow verified; broader failure/security coverage remains.
 12. Evaluation/release: initial tests and tiny synthetic evaluator exist; independent evaluation, complete regression and release packaging remain.
 13. AWS deployment: runbook and Compose/gateway configuration prepared; budget/model/region decisions, provisioning and public deployment remain.
+
+### 2026-12-12 semantic API/dashboard task — completed
+- [x] Initial checkpoint pushed to the supplied GitHub repository.
+- [x] Restored PostgreSQL access after Windows rejected port 55432. Compose now supports POSTGRES_HOST_PORT; local configuration uses 15432. Corrected the example DATABASE_URL to match the default Compose port. Existing data volume preserved.
+- [x] Added repeatable `python -m scripts.verify_semantic_api` verification and recorded results in `evaluation/results/semantic_api_checkpoint.json`.
+- [x] All five synthetic development cases returned expected transaction IDs using semantic_faiss with spaCy ready. Saved investigation JSON matched API responses; unauthenticated history returned 401; graph IDs were unique.
+- [x] Browser verified semantic mode, lineage evidence D-P1/D-P2, and rendered transaction graph.
+- These checks verify exploration/retrieval and history, not autonomous agent behavior or detector accuracy. Bedrock remains unconfigured. No AWS resources provisioned.
+- Stop after committing/pushing this task. Next proposed task: broader API failure, ingestion/rebuild and grounding regression coverage; start only when the user says continue.
+
+### User participation before AWS deployment
+- User chooses monthly hosting/inference budget, AWS region and model with assistance.
+- User handles account signup/billing, interactive login/MFA, and any provider terms or model-access forms required by the selected model.
+- User approves the concrete paid resource plan before provisioning; supplies domain ownership/DNS access if a custom domain is desired.
+- Agent prepares infrastructure/deployment configuration, scoped access policies, secret references, release checks and deployment verification. Never put AWS keys or application secrets in chat or Git.

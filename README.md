@@ -24,6 +24,8 @@ python -m venv .venv
 # Create .env from .env.example only if .env does not already exist.
 # Set a generated POSTGRES_PASSWORD and ADMIN_TOKEN; never commit them.
 # Host DATABASE_URL uses localhost:55432 for the Compose database.
+# If Windows reserves that port, set POSTGRES_HOST_PORT=15432 in .env
+# and use localhost:15432 in DATABASE_URL before starting the API.
 docker compose up -d postgres
 .\.venv\Scripts\python -m alembic upgrade head
 .\.venv\Scripts\python -m scripts.seed
