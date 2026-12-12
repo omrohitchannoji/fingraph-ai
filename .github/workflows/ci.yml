@@ -1,0 +1,39 @@
+name: Verify application
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: ephemeral-ci-only
+          POSTGRES_DB: test_graphrag
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U test -d test_graphrag"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://test:ephemeral-ci-only@localhost:5432/test_graphrag
+      TEST_DATABASE_URL: postgresql+psycopg://test:ephemeral-ci-only@localhost:5432/test_graphrag
+      EMBEDDING_MODE: lexical
+      AWS_EC2_METADATA_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: python -m alembic upgrade head
+      - run: python -m scripts.seed
+      - run: python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci && npm run build
+        working-directory: web

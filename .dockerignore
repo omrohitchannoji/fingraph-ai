@@ -1,0 +1,11 @@
+.env*
+.venv
+.git
+backups
+tmp
+runtime
+__pycache__
+*.db
+web/node_modules
+web/dist
+output

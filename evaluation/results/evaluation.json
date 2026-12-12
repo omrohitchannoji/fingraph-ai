@@ -1,0 +1,42 @@
+{
+  "split": "evaluation",
+  "records": 22,
+  "retrieval_mode": "lexical",
+  "pattern_matching": {
+    "structuring": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "expected_accounts": 1,
+      "predicted_accounts": 1
+    },
+    "fan_in": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "expected_accounts": 2,
+      "predicted_accounts": 2
+    },
+    "fan_out": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "expected_accounts": 2,
+      "predicted_accounts": 2
+    }
+  },
+  "retrieval": {
+    "vector_only": {
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "queries": 2
+    },
+    "hybrid": {
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "queries": 2
+    }
+  },
+  "limitations": [
+    "Synthetic fixtures share templates across splits; not independent generalization evidence.",
+    "Pattern labels describe topology, not real fraud. Legitimate merchant collections intentionally match fan-in.",
+    "Only two retrieval queries; insufficient for broad claims. No generation quality or live agent measurement in this run."
+  ]
+}

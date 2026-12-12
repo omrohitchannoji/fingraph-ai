@@ -1,0 +1,44 @@
+{
+  "structuring": [
+    "D-S"
+  ],
+  "fan_in": [
+    "D-HUB",
+    "D-MERCHANT"
+  ],
+  "fan_out": [
+    "D-S",
+    "D-DIST"
+  ],
+  "circular": [
+    [
+      "D-C1",
+      "D-C2",
+      "D-C3"
+    ]
+  ],
+  "benign_but_flagged": [
+    "D-MERCHANT"
+  ],
+  "negative_accounts": [
+    "D-W",
+    "D-EMPLOYEE"
+  ],
+  "retrieval_queries": [
+    {
+      "query": "Trace transfers from D-START to D-END",
+      "relevant": [
+        "D-P1",
+        "D-P2"
+      ]
+    },
+    {
+      "query": "Equipment transfers from D-S",
+      "relevant": [
+        "D-S1",
+        "D-S2",
+        "D-S3"
+      ]
+    }
+  ]
+}

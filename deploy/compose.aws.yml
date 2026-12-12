@@ -1,0 +1,32 @@
+# Run with --env-file /opt/graphrag/runtime.env. Provision infrastructure separately.
+services:
+  api:
+    image: ${API_IMAGE:?Set immutable ECR image URI}
+    env_file: /opt/graphrag/runtime.env
+    environment:
+      INDEX_DIR: /app/runtime/index
+    volumes: ["/opt/graphrag/data:/app/runtime"]
+    expose: ["8000"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/status')"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+  web:
+    image: ${WEB_IMAGE:?Set immutable ECR image URI}
+    expose: ["80"]
+    depends_on: [api]
+    restart: unless-stopped
+  gateway:
+    image: caddy:2
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Set DNS hostname}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [web]
+    restart: unless-stopped
+volumes:
+  caddy_data:
