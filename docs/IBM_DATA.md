@@ -32,6 +32,36 @@ Memo text contains only the source payment format. Devices and IPs remain absent
 
 ## Acceptance boundary and remaining work
 
+### Completed source and connected sample, 13 December 2026
+
+Full local source: `runtime/aml/HI-Small-complete.csv`, 475664283 bytes and 5078345 rows.
+SHA256: `b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040`.
+The download was assembled from byte ranges whose response ranges and lengths were checked.
+Its size matches the publisher listing; the hash is a local provenance record.
+
+The selector scanned 1856392 eligible USD rows and produced 5000 transfers in 187
+complete components of that filtered graph, under `runtime/aml/connected/`.
+All 5000 canonical records validate and have unique IDs. None contains a target-label field.
+Offline labels show **zero laundering-positive records** in this selection. This is suitable
+as benign/false-positive evaluation material only; it cannot measure laundering recall.
+Select additional labeled scenarios from the larger networks before freezing a benchmark.
+No PostgreSQL load has been performed. The earlier prefix acquisition below is historical.
+
+## Select connected groups from the complete source
+
+```powershell
+.\.venv\Scripts\python -m scripts.select_ibm_networks runtime/aml/HI-Small-complete.csv runtime/aml/connected --expected-bytes 475664283 --limit 5000
+```
+
+The selector rejects incomplete files by byte size, scans all rows, and selects whole
+weakly connected components in the eligible USD graph, largest first within the budget.
+Components smaller than three transfers and those too large to fit are omitted.
+Selection never consults target labels. It writes selected source CSV, original source
+line mapping, full-file SHA256 and prepared transactions/labels in separate files.
+The SHA256 records local provenance; no publisher checksum is available here for comparison.
+Completeness applies only after currency/amount filtering, not to the original all-currency network.
+This sampling favors smaller disconnected networks and is not representative of overall prevalence.
+
 ### Acquisition checkpoint, 13 December 2026
 
 The full 475664283-byte download did not complete during this checkpoint. A prefix of

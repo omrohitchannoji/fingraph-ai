@@ -17,7 +17,7 @@ Preserve the CDAC hackathon work and first-place achievement. Demonstrate engine
 
 **Current phase:** Dataset preparation. Local semantic API/dashboard verification and PostgreSQL integration checks have passed. Larger evaluation and live Bedrock verification remain pending.
 
-**Next action:** Complete IBM data acquisition and select connected evaluation scenarios after the user says continue.
+**Next action:** Select labeled scenarios from larger IBM networks to complement the benign connected sample, then prepare ingestion and reviewed evaluation questions. Wait for the user to continue.
 
 The user authorized implementation on 11 December 2026. AWS resource purchases await an agreed budget; deployment is part of the final goal. Preserve the original database as a historical artifact.
 
@@ -25,7 +25,7 @@ The user authorized implementation on 11 December 2026. AWS resource purchases a
 
 **User checkpoint rule (12 December 2026):** Work on one clearly announced task at a time. When it is completed, update this tracker, report changes and verification to the user, and stop. Wait for the user's instruction to continue before starting the next task. If a task is blocked, report the blocker without marking it complete.
 
-**Current checkpoint:** IBM import preparation and a 5000-record local prefix sample are ready. Full acquisition, database loading and question benchmark creation remain pending. Stop after committing/pushing this checkpoint.
+**Current checkpoint:** Complete IBM source downloaded and a 5000-record connected benign sample prepared. Positive scenario selection, database loading and question benchmark creation remain pending. Stop after committing/pushing this checkpoint.
 
 ### 13 December 2026 — IBM dataset preparation checkpoint
 - [x] User authorized the larger dataset/evaluation approach after previously deferring it.
@@ -33,9 +33,17 @@ The user authorized implementation on 11 December 2026. AWS resource purchases a
 - [x] Added positional CSV importer preserving bank/account identity, source checksum/row transaction IDs, explicit timezone assumption, exclusions and isolated labels.
 - [x] Prepared 5000 validated USD transactions from a documented 30000-row downloaded prefix. No source data or target labels are committed; no PostgreSQL load performed.
 - [x] Focused importer regression check passed, including identity separation and no label leakage.
-- [ ] Complete the 476 MB publisher download; current prefix is not representative or a full network.
+- [x] Complete the 476 MB publisher download; verified size and recorded SHA256 on 13 December.
 - [ ] Select connected scenarios, ingest them, create reviewed questions and run broader evaluation.
 - Recorded prior verification: both PostgreSQL integration tests passed after Docker was started (2 passed in 22.11s). The earlier skipped-check note is superseded by that result.
+
+### 13 December 2026 — Full acquisition and connected sample checkpoint
+- [x] Assembled verified byte ranges into `runtime/aml/HI-Small-complete.csv`: 475664283 bytes, 5078345 transaction rows, SHA256 b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040. Size matches publisher listing; digest is locally computed, not publisher-authenticated.
+- [x] Added deterministic whole-component selector, independent of laundering labels, with source-line provenance and incomplete-file rejection.
+- [x] Full scan found 1856392 eligible positive equal-amount USD transfers. Selected 5000 transfers in 187 complete components within that filtered graph. All validate; IDs unique; target labels absent from canonical records.
+- [x] Two importer/selection tests passed, including complete component selection and selection independence from label values.
+- Limitation: selected components have zero laundering-positive labels. Use as benign/false-positive material only. Larger networks need separately documented positive scenario selection; do not claim laundering recall or representative prevalence from this sample.
+- Local output: `runtime/aml/connected/`. No database ingestion or question evaluation performed in this checkpoint; source data/labels remain outside Git.
 
 1. Read this file at the beginning of every implementation session and before choosing the next phase.
 2. Follow the dependency order below. Update the current phase and next action when work changes.

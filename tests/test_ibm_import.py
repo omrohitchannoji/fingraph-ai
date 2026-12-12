@@ -25,3 +25,27 @@ def test_bank_identity_labels_and_exclusions(tmp_path):
         prepare(source, output, 5, True)
     with pytest.raises(ValueError, match='assume-utc'):
         prepare(source, tmp_path / 'other', 5, False)
+
+
+def test_network_selection_preserves_components_and_ignores_labels(tmp_path):
+    from scripts.select_ibm_networks import select
+    source = tmp_path / 'network.csv'
+    with source.open('w', newline='') as handle:
+        writer = csv.writer(handle)
+        writer.writerow(HEADER)
+        # A four-transfer component cannot fit; the three-transfer component can.
+        for group, size in [('large', 4), ('small', 3)]:
+            for index in range(size):
+                writer.writerow(['2022/09/01 00:20', '1', group + str(index), '1',
+                                 group + str(index + 1), '10', 'US Dollar', '10',
+                                 'US Dollar', 'ACH', '0'])
+    result = select(source, tmp_path / 'selection', source.stat().st_size, 3)
+    assert result['selected_rows'] == 3
+    assert result['component_sizes'] == [3]
+    assert result['original_source_lines_in_subset_order'] == [6, 7, 8]
+    changed = source.read_text().replace(',0\n', ',1\n')
+    source.write_text(changed)
+    other = select(source, tmp_path / 'other-selection', source.stat().st_size, 3)
+    assert other['original_source_lines_in_subset_order'] == result['original_source_lines_in_subset_order']
+    with pytest.raises(ValueError, match='size'):
+        select(source, tmp_path / 'bad', 1, 3)
