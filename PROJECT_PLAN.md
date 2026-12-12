@@ -15,9 +15,9 @@ Preserve the CDAC hackathon work and first-place achievement. Demonstrate engine
 - [x] Create this implementation plan and progress tracker.
 - [x] Receive the user's explicit instruction to begin implementation (11 December 2026).
 
-**Current phase:** Local implementation and integration verification. React builds; initial core checks passed. PostgreSQL and ML integration checks are in progress.
+**Current phase:** Dataset preparation. Local semantic API/dashboard verification and PostgreSQL integration checks have passed. Larger evaluation and live Bedrock verification remain pending.
 
-**Next action:** Verify semantic retrieval and extraction through the API and React dashboard after the user says continue.
+**Next action:** Complete IBM data acquisition and select connected evaluation scenarios after the user says continue.
 
 The user authorized implementation on 11 December 2026. AWS resource purchases await an agreed budget; deployment is part of the final goal. Preserve the original database as a historical artifact.
 
@@ -25,7 +25,17 @@ The user authorized implementation on 11 December 2026. AWS resource purchases a
 
 **User checkpoint rule (12 December 2026):** Work on one clearly announced task at a time. When it is completed, update this tracker, report changes and verification to the user, and stop. Wait for the user's instruction to continue before starting the next task. If a task is blocked, report the blocker without marking it complete.
 
-**Current checkpoint:** Paused after semantic retrieval and spaCy setup. Model downloads, direct FAISS search/index reload, and spaCy source-span checks passed. Semantic mode is selected in local configuration for the next API start. Next proposed task: verify semantic retrieval and extraction through the running API and React dashboard. Do not start until instructed.
+**Current checkpoint:** IBM import preparation and a 5000-record local prefix sample are ready. Full acquisition, database loading and question benchmark creation remain pending. Stop after committing/pushing this checkpoint.
+
+### 13 December 2026 — IBM dataset preparation checkpoint
+- [x] User authorized the larger dataset/evaluation approach after previously deferring it.
+- [x] Confirmed publisher source and synthetic nature; data license CDLA-Sharing-1.0.
+- [x] Added positional CSV importer preserving bank/account identity, source checksum/row transaction IDs, explicit timezone assumption, exclusions and isolated labels.
+- [x] Prepared 5000 validated USD transactions from a documented 30000-row downloaded prefix. No source data or target labels are committed; no PostgreSQL load performed.
+- [x] Focused importer regression check passed, including identity separation and no label leakage.
+- [ ] Complete the 476 MB publisher download; current prefix is not representative or a full network.
+- [ ] Select connected scenarios, ingest them, create reviewed questions and run broader evaluation.
+- Recorded prior verification: both PostgreSQL integration tests passed after Docker was started (2 passed in 22.11s). The earlier skipped-check note is superseded by that result.
 
 1. Read this file at the beginning of every implementation session and before choosing the next phase.
 2. Follow the dependency order below. Update the current phase and next action when work changes.

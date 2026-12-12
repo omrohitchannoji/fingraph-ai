@@ -1,0 +1,51 @@
+# IBM AML data preparation
+
+Source: https://github.com/IBM/AML-Data links to the publisher's Kaggle dataset:
+https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml
+
+IBM describes this as entirely synthetic virtual-world data, not anonymized real customers.
+The repository code license is Apache-2.0; the **data** license is CDLA-Sharing-1.0:
+https://spdx.org/licenses/CDLA-Sharing-1.0.html
+Raw and prepared datasets stay under ignored `runtime/aml/`; this checkpoint does not redistribute them.
+
+## Prepare a local sample
+
+Download `HI-Small_Trans.csv` from the publisher. The public file listing currently reports
+475664283 bytes. Verify download completion before preparing data.
+
+```powershell
+.\.venv\Scripts\python -m scripts.prepare_ibm_aml runtime/aml/HI-Small_Trans.csv runtime/aml/prepared --limit 5000 --assume-utc
+```
+
+The output directory must not already exist. The script produces:
+
+- `transactions.json`: validated canonical records, no target labels.
+- `evaluation_labels.json`: laundering labels and source line numbers, for offline evaluation only.
+- `manifest.json`: source SHA256, selection, exclusions, license and mapping assumptions.
+
+Duplicate `Account` headers are read positionally. Account identities incorporate both bank
+and account values. Transaction IDs include file digest and row number, preserving identical
+looking transfers as distinct events. Only positive same-amount USD transfers are selected;
+FX and unequal received/paid amounts need a richer schema before import. Timezones are absent
+from source rows; `--assume-utc` explicitly acknowledges an interpretation, not a verified source zone.
+Memo text contains only the source payment format. Devices and IPs remain absent.
+
+## Acceptance boundary and remaining work
+
+### Acquisition checkpoint, 13 December 2026
+
+The full 475664283-byte download did not complete during this checkpoint. A prefix of
+30000 complete CSV data rows was extracted from the partial public download into
+`runtime/aml/HI-Small-prefix.csv`. Its SHA256 is
+`320ba38bca406123472475bf743c075a9b76e470216deb1129f09eeaf38035e6`.
+This checksum identifies the local prefix, **not the complete publisher file**.
+Preparing this prefix selected 5000 records from 5005 examined rows (5 non-USD/FX exclusions).
+Artifacts reside in `runtime/aml/prepared/`. Partial downloads are not complete datasets.
+Finish acquisition and verify the publisher file size before selecting a final benchmark.
+
+This prefix sample validates data preparation. It is not a complete connected network, a
+representative prevalence sample, or a frozen evaluation set. No automatic PostgreSQL load occurs.
+Review and select complete scenarios next, then load through the supported ingestion path.
+Never index the labels or pattern answer files. Keep the existing tiny fixtures for regression checks.
+Create reviewed question-specific evidence labels before evaluating retrieval or a live agent.
+Laundering labels alone do not define correct answers to investigation questions.
