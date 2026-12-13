@@ -20,7 +20,7 @@ Preserve the CDAC hackathon work and first-place achievement. Demonstrate engine
 ### Authorized local-readiness batch — 13 December 2026
 User deferred Bedrock model/region/budget decisions and asked to focus elsewhere.
 1. [x] Read-only AWS preflight: credentials authenticate via STS, configured region us-east-1, model unset. No account identifiers/credentials printed; no inference or resource provisioning. Added optional identity verification to check_aws.
-2. [ ] Apply FinGraph AI branding to the supported frontend, API and README.
+2. [x] Applied FinGraph AI branding to dashboard wordmark, browser title, frontend package, API title and README; updated evaluation wording. TypeScript/Vite production build verified.
 3. [ ] Harden and verify API dependency-failure responses and protected-input behavior.
 Paid inference and cloud deployment remain deferred. Stop after the third commit/push.
 

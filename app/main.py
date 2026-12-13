@@ -27,7 +27,7 @@ async def lifespan(application):
     service.ledger.engine.dispose()
 
 
-app = FastAPI(title='Transaction Intelligence / Agentic GraphRAG', lifespan=lifespan)
+app = FastAPI(title='FinGraph AI / Agentic GraphRAG', lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=config.cors_origins, allow_methods=['GET', 'POST'], allow_headers=['Content-Type', 'Authorization'])
 rate_lock = threading.Lock(); calls = defaultdict(deque)
 agent_slot = threading.BoundedSemaphore(1)

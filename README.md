@@ -1,4 +1,4 @@
-# Transaction Intelligence - Agentic GraphRAG
+# FinGraph AI - Agentic GraphRAG
 
 A financial investigation portfolio application using React, FastAPI, PostgreSQL, NetworkX, Sentence Transformers/FAISS, spaCy and Amazon Bedrock. Originally developed for a CDAC hackathon, where the user reports a first-place finish. The new implementation is in progress; see PROJECT_PLAN.md for verified milestones and outstanding work.
 
@@ -8,7 +8,7 @@ A financial investigation portfolio application using React, FastAPI, PostgreSQL
 - Temporal graph paths, windowed pattern checks, hybrid retrieval and simulated tool-use orchestration have regression tests.
 - React TypeScript/Vite build passed; the local dashboard displayed API evidence in browser testing.
 - Live Bedrock inference and AWS deployment have **not** been verified. Model availability is shown separately from code support.
-- Evaluation is currently a tiny synthetic smoke check. Do not describe its results as real-world fraud accuracy.
+- Evaluation includes a 40-question IBM synthetic calibration benchmark with preserved before/after results. It does not establish real-world fraud accuracy. See evaluation/IBM_BENCHMARK.md.
 
 ## Architecture
 
