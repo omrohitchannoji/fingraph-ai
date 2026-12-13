@@ -20,7 +20,7 @@ Preserve the CDAC hackathon work and first-place achievement. Demonstrate engine
 ### Authorized retrieval-fix batch — 13 December 2026
 User requested the next three steps, with each committed/pushed and a stop after step three.
 1. [x] Add direct-account scope for explicit incident/involving questions; keep network/path exploration available through scope and intent. Regression covers incident edges, broader network override, path intent and truncation.
-2. [ ] Reject unknown explicit account identifiers before nearest-neighbor retrieval.
+2. [x] Unknown explicit account_ids and recognizable ID-like text now return empty evidence with unknown_account before similarity search. Mixed known/unknown requests also abstain at retrieval level. Structured IDs cover names outside text recognition; arbitrary natural-language names are not guaranteed detectable. Core/import checks: 18 passed.
 3. [ ] Rerun frozen IBM questions and record comparison without overwriting baseline reports.
 
 ### Authorized three-step batch — 13 December 2026

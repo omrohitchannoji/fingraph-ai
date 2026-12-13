@@ -42,7 +42,8 @@ class SearchArgs(StrictModel):
     query: str = Field(min_length=1, max_length=1000)
     top_k: int = Field(default=8, ge=1, le=20)
     hops: int = Field(default=2, ge=0, le=3)
-    scope: Literal['auto', 'direct', 'network'] = 'auto'
+    scope: Literal['auto', 'direct', 'network'] = Field(default='auto', description='direct limits evidence to transfers incident to named accounts; network allows neighboring evidence.')
+    account_ids: list[str] = Field(default_factory=list, max_length=12, description='Explicit account identifiers from the question; unknown identifiers return no evidence. Use for names not recognizable as IDs in text.')
 
 
 class NeighborsArgs(StrictModel):

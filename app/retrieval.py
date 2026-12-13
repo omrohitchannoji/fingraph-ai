@@ -61,10 +61,31 @@ class Retriever:
         results.sort(key=lambda pair: (-pair[0], self.ids[pair[1]]))
         return [{'txn_id': self.ids[i], 'score': s, 'source': 'lexical'} for s, i in results[:top_k] if s > 0]
 
-    def hybrid(self, query, top_k=8, hops=2, scope='auto'):
-        initial = self.vector_search(query, top_k)
+    def hybrid(self, query, top_k=8, hops=2, scope='auto', account_ids=None):
         accounts = sorted({r.from_id for r in self.graph.records.values()} | {r.to_id for r in self.graph.records.values()})
+        known = {a.casefold(): a for a in accounts}
+        prefixes = {a.split('-')[0].casefold() for a in accounts if '-' in a}
+        # Conservative ID recognition; free-text account names should use account_ids.
+        candidates = set(account_ids or [])
+        for value in re.findall(r'(?<!\w)[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)+(?!\w)', query):
+            if re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+                continue
+            if (value.split('-')[0].casefold() in prefixes or
+                    'account' in re.split('[-_]', value.casefold()) or
+                    (re.search('[A-Za-z]', value) and re.search(r'\d', value))):
+                candidates.add(value)
+        missing = sorted(value for value in candidates if value.casefold() not in known)
+        if missing:
+            return {'evidence':[], 'seeds':[], 'mode':self.status,
+                    'reason':'unknown_account', 'unknown_accounts':missing,
+                    'ranking':'Explicit account lookup precedes similarity search.',
+                    'truncated':False, 'snapshot':self.graph.version}
         explicit = [a for a in accounts if a.casefold() in tokens(query)]
+        explicit = sorted(set(explicit) | {known[a.casefold()] for a in (account_ids or [])})
+        if scope == 'direct' and not explicit:
+            return {'evidence':[], 'seeds':[], 'mode':self.status,
+                    'reason':'account_required', 'truncated':False, 'snapshot':self.graph.version}
+        initial = self.vector_search(query, top_k)
         direct = scope == 'direct' or (scope == 'auto' and len(explicit) == 1 and
                     bool(re.search(r'\b(?:involving|direct(?:ly)?|incident)\b', query, re.I)) and
                     not re.search(r'\b(?:path|trace|network|neighbors|neighbours|circular|cycle|hops?)\b', query, re.I))
