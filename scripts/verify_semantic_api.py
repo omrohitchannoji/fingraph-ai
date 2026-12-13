@@ -11,7 +11,7 @@ from app.config import settings
 
 def main():
     cases = [
-        ('circular', 'Investigate transfers involving D-A', {'D-C1', 'D-C2', 'D-C3'}),
+        ('circular', 'Investigate the circular network involving D-A', {'D-C1', 'D-C2', 'D-C3'}),
         ('structuring', 'Investigate transfers from D-S', {'D-S1', 'D-S2', 'D-S3'}),
         ('fan_in', 'Investigate incoming transfers to D-HUB', {'D-I1', 'D-I2', 'D-I3'}),
         ('fan_out', 'Investigate outgoing transfers from D-DIST', {'D-O1', 'D-O2', 'D-O3'}),

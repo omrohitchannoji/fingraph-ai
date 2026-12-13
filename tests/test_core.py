@@ -156,5 +156,6 @@ def test_unknown_accounts_do_not_call_similarity_search(graph, tmp_path, monkeyp
 def test_unknown_guard_preserves_general_search_and_case_insensitivity(graph, tmp_path):
     retriever = Retriever(graph, Settings(embedding_mode='lexical', index_dir=tmp_path))
     assert retriever.hybrid('Trade settlement')['evidence']
+    assert retriever.hybrid('Explain transaction D-P1').get('reason') != 'unknown_account'
     assert retriever.hybrid('Show transfers involving d-a on 2026-08-01')['evidence']
     assert retriever.hybrid('Find transfers', account_ids=['D-A'], scope='direct')['evidence']

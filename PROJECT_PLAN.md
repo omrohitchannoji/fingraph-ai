@@ -21,7 +21,7 @@ Preserve the CDAC hackathon work and first-place achievement. Demonstrate engine
 User requested the next three steps, with each committed/pushed and a stop after step three.
 1. [x] Add direct-account scope for explicit incident/involving questions; keep network/path exploration available through scope and intent. Regression covers incident edges, broader network override, path intent and truncation.
 2. [x] Unknown explicit account_ids and recognizable ID-like text now return empty evidence with unknown_account before similarity search. Mixed known/unknown requests also abstain at retrieval level. Structured IDs cover names outside text recognition; arbitrary natural-language names are not guaranteed detectable. Core/import checks: 18 passed.
-3. [ ] Rerun frozen IBM questions and record comparison without overwriting baseline reports.
+3. [x] Frozen lexical and semantic reruns: account precision@20 1.0, recall@20 1.0, absent-account emptiness 5/5, graph paths 5/5. Baselines preserved; `_scoped.json` reports added. Eighteen regression checks passed, including preservation of transaction-ID queries. These are fixes against known calibration cases, not held-out accuracy. API smoke question wording now explicitly requests a circular network; the full HTTP smoke was not rerun in this batch.
 
 ### Authorized three-step batch — 13 December 2026
 User authorized continuing the next three steps without intermediate stops; commit/push each, stop after the third.
@@ -29,7 +29,7 @@ User authorized continuing the next three steps without intermediate stops; comm
 2. [x] Loaded 5792 IBM records (5814 total including original fixtures). Semantic FAISS and spaCy ready; replay inserted zero duplicates; reconnect preserved records. Projection rebuild/import took 263.41 seconds. Aggregate evidence: `evaluation/results/ibm_import.json`. No live Bedrock call.
 3. [x] Created 40 source-derived questions (30 account, 5 known paths, 5 absent accounts) and ran lexical and semantic retrieval. Both recall@20=1.0 on 35 positive cases; account precision@20=0.142378; graph gold paths=5/5. Absent-account correct emptiness: lexical 5/5, semantic 0/5. Reports: `evaluation/results/ibm_questions_*.json`. Template-generated calibration cases, not human-reviewed generalization evidence. No Bedrock or laundering-classifier evaluation.
 
-**Next action:** Fix direct-account retrieval precision and unknown-account handling exposed by the benchmark, then rerun frozen cases. Wait for the user to continue.
+**Next action:** Prepare live Bedrock configuration/verification and broaden independent question coverage. Model/region/inference-budget decisions remain pending. Wait for the user to continue.
 
 The user authorized implementation on 11 December 2026. AWS resource purchases await an agreed budget; deployment is part of the final goal. Preserve the original database as a historical artifact.
 
@@ -37,7 +37,7 @@ The user authorized implementation on 11 December 2026. AWS resource purchases a
 
 **User checkpoint rule (12 December 2026):** Work on one clearly announced task at a time. When it is completed, update this tracker, report changes and verification to the user, and stop. Wait for the user's instruction to continue before starting the next task. If a task is blocked, report the blocker without marking it complete.
 
-**Current checkpoint:** Authorized three-step batch complete: scenario selection, PostgreSQL/semantic load and initial evidence benchmark. Stop after the third commit/push; do not fix benchmark findings until the user continues.
+**Current checkpoint:** Second three-step batch complete: direct-account scope, unknown-account guard and frozen benchmark comparison. Stop after the third commit/push.
 
 ### 13 December 2026 — IBM dataset preparation checkpoint
 - [x] User authorized the larger dataset/evaluation approach after previously deferring it.

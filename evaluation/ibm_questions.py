@@ -51,6 +51,7 @@ def build(rows):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--mode', choices=['lexical','semantic'], default='lexical')
+    parser.add_argument('--report-tag', choices=['baseline','scoped'], default='baseline')
     args = parser.parse_args()
     path = Path('runtime/aml/scenarios/prepared/transactions.json')
     rows = [Transaction.model_validate(r) for r in json.loads(path.read_text())]
@@ -94,7 +95,10 @@ def main():
                              'Account questions allow all incident rows; path cases score one known valid path, not exhaustive relevance.',
                              'Absent-account cases measure retrieval emptiness, not live-agent abstention.',
                              'No live agent, laundering accuracy, or real financial narrative evaluation.']}
-    target = Path(f'evaluation/results/ibm_questions_{args.mode}.json')
+    suffix = '' if args.report_tag == 'baseline' else '_' + args.report_tag
+    target = Path(f'evaluation/results/ibm_questions_{args.mode}{suffix}.json')
+    if target.exists():
+        raise ValueError('Report exists; preserve the previous run rather than overwrite it')
     target.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='cases'},indent=2))
 

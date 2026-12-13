@@ -67,7 +67,10 @@ class Retriever:
         prefixes = {a.split('-')[0].casefold() for a in accounts if '-' in a}
         # Conservative ID recognition; free-text account names should use account_ids.
         candidates = set(account_ids or [])
+        transaction_ids = {i.casefold() for i in self.graph.records}
         for value in re.findall(r'(?<!\w)[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)+(?!\w)', query):
+            if value.casefold() in transaction_ids and value.casefold() not in known:
+                continue
             if re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
                 continue
             if (value.split('-')[0].casefold() in prefixes or
