@@ -17,6 +17,13 @@ Preserve the CDAC hackathon work and first-place achievement. Demonstrate engine
 
 **Current phase:** IBM sample loaded and initial 40-question retrieval/graph benchmark recorded. Independent evaluation and live Bedrock verification remain pending.
 
+### Authorized local-readiness batch — 13 December 2026
+User deferred Bedrock model/region/budget decisions and asked to focus elsewhere.
+1. [x] Read-only AWS preflight: credentials authenticate via STS, configured region us-east-1, model unset. No account identifiers/credentials printed; no inference or resource provisioning. Added optional identity verification to check_aws.
+2. [ ] Apply FinGraph AI branding to the supported frontend, API and README.
+3. [ ] Harden and verify API dependency-failure responses and protected-input behavior.
+Paid inference and cloud deployment remain deferred. Stop after the third commit/push.
+
 ### Authorized retrieval-fix batch — 13 December 2026
 User requested the next three steps, with each committed/pushed and a stop after step three.
 1. [x] Add direct-account scope for explicit incident/involving questions; keep network/path exploration available through scope and intent. Regression covers incident edges, broader network override, path intent and truncation.
