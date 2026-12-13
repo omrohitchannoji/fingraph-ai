@@ -17,6 +17,12 @@ Preserve the CDAC hackathon work and first-place achievement. Demonstrate engine
 
 **Current phase:** IBM sample loaded and initial 40-question retrieval/graph benchmark recorded. Independent evaluation and live Bedrock verification remain pending.
 
+### Authorized retrieval-fix batch — 13 December 2026
+User requested the next three steps, with each committed/pushed and a stop after step three.
+1. [x] Add direct-account scope for explicit incident/involving questions; keep network/path exploration available through scope and intent. Regression covers incident edges, broader network override, path intent and truncation.
+2. [ ] Reject unknown explicit account identifiers before nearest-neighbor retrieval.
+3. [ ] Rerun frozen IBM questions and record comparison without overwriting baseline reports.
+
 ### Authorized three-step batch — 13 December 2026
 User authorized continuing the next three steps without intermediate stops; commit/push each, stop after the third.
 1. [x] Select positive scenarios: 5792 total rows, including 21 laundering-labeled rows, with 20 positive anchor transfers and complete incident eligible-USD neighborhoods plus the 5000 benign component rows. Selection is label-stratified, not representative; full schemes may cross the boundary. Local artifacts: `runtime/aml/scenarios/`.

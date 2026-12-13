@@ -42,6 +42,7 @@ class SearchArgs(StrictModel):
     query: str = Field(min_length=1, max_length=1000)
     top_k: int = Field(default=8, ge=1, le=20)
     hops: int = Field(default=2, ge=0, le=3)
+    scope: Literal['auto', 'direct', 'network'] = 'auto'
 
 
 class NeighborsArgs(StrictModel):

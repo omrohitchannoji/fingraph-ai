@@ -61,10 +61,23 @@ class Retriever:
         results.sort(key=lambda pair: (-pair[0], self.ids[pair[1]]))
         return [{'txn_id': self.ids[i], 'score': s, 'source': 'lexical'} for s, i in results[:top_k] if s > 0]
 
-    def hybrid(self, query, top_k=8, hops=2):
+    def hybrid(self, query, top_k=8, hops=2, scope='auto'):
         initial = self.vector_search(query, top_k)
         accounts = sorted({r.from_id for r in self.graph.records.values()} | {r.to_id for r in self.graph.records.values()})
         explicit = [a for a in accounts if a.casefold() in tokens(query)]
+        direct = scope == 'direct' or (scope == 'auto' and len(explicit) == 1 and
+                    bool(re.search(r'\b(?:involving|direct(?:ly)?|incident)\b', query, re.I)) and
+                    not re.search(r'\b(?:path|trace|network|neighbors|neighbours|circular|cycle|hops?)\b', query, re.I))
+        if direct and explicit:
+            allowed = {i for i, r in self.graph.records.items()
+                       if r.from_id in explicit or r.to_id in explicit}
+            ranked = [hit['txn_id'] for hit in initial if hit['txn_id'] in allowed]
+            ranked += sorted(allowed - set(ranked))
+            return {'evidence': [{**self.graph.records[i].model_dump(mode='json'),
+                                 'retrieved_by':['direct_account']} for i in ranked[:top_k]],
+                    'seeds': explicit, 'mode': self.status, 'scope':'direct',
+                    'ranking':'Text ranking within exact incident transfers; remaining IDs ordered deterministically.',
+                    'truncated':len(ranked)>top_k, 'snapshot':self.graph.version}
         seeds = set(explicit)
         scope_truncated = False
         if explicit:

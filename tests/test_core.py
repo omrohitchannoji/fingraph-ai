@@ -129,3 +129,13 @@ def test_invalid_account_and_empty_query_validation():
         InvestigationRequest(query='  ')
     with pytest.raises(ValidationError):
         NeighborsArgs(account='x' * 81)
+
+
+def test_direct_account_scope_preserves_network_option(graph, tmp_path):
+    retriever = Retriever(graph, Settings(embedding_mode='lexical', index_dir=tmp_path))
+    direct = retriever.hybrid('Show transfers involving D-A', top_k=20)
+    assert {r['txn_id'] for r in direct['evidence']} == {'D-C1', 'D-C3'}
+    network = retriever.hybrid('Show transfers involving D-A', top_k=20, scope='network')
+    assert 'D-C2' in {r['txn_id'] for r in network['evidence']}
+    assert retriever.hybrid('Show transfers involving D-A', top_k=1)['truncated']
+    assert 'D-C2' in {r['txn_id'] for r in retriever.hybrid('Trace circular transfers involving D-A')['evidence']}
