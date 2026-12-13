@@ -1,5 +1,16 @@
 # IBM AML data preparation
 
+## Scenario selection
+
+Run `python -m scripts.select_ibm_scenarios` after connected selection. It checks the full
+source checksum and adds eligible-USD incident transactions around 20 positive anchor
+transfers, choosing bounded neighborhoods to stay under capacity. Output:
+`runtime/aml/scenarios/` (5792 rows, 21 positive labels). Labels guide this challenge-set
+selection but remain in a separate offline file, never canonical transaction text.
+This is deliberately label-stratified and cannot estimate population prevalence; incident
+neighborhoods do not guarantee complete laundering schemes. All original line mappings
+are retained. No raw rows or labels are committed.
+
 Source: https://github.com/IBM/AML-Data links to the publisher's Kaggle dataset:
 https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml
 

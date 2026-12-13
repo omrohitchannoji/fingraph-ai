@@ -17,6 +17,12 @@ Preserve the CDAC hackathon work and first-place achievement. Demonstrate engine
 
 **Current phase:** Dataset preparation. Local semantic API/dashboard verification and PostgreSQL integration checks have passed. Larger evaluation and live Bedrock verification remain pending.
 
+### Authorized three-step batch — 13 December 2026
+User authorized continuing the next three steps without intermediate stops; commit/push each, stop after the third.
+1. [x] Select positive scenarios: 5792 total rows, including 21 laundering-labeled rows, with 20 positive anchor transfers and complete incident eligible-USD neighborhoods plus the 5000 benign component rows. Selection is label-stratified, not representative; full schemes may cross the boundary. Local artifacts: `runtime/aml/scenarios/`.
+2. [ ] Load PostgreSQL and verify graph/index rebuild, replay and reconnect persistence.
+3. [ ] Create and run an initial evidence-question benchmark, reporting limitations and failures.
+
 **Next action:** Select labeled scenarios from larger IBM networks to complement the benign connected sample, then prepare ingestion and reviewed evaluation questions. Wait for the user to continue.
 
 The user authorized implementation on 11 December 2026. AWS resource purchases await an agreed budget; deployment is part of the final goal. Preserve the original database as a historical artifact.
