@@ -1,0 +1,431 @@
+{
+  "retrieval_mode": "semantic_faiss",
+  "records": 5792,
+  "questions": 40,
+  "source_sha256": "238b3085819ad8d5a812c10cd5320d4b008cd9f9061b7f80443a006c95e65c3c",
+  "questions_sha256": "4378983618ca68e240f6270ec15ca542b9a5a301fca807b4ce9551851f7fc8e3",
+  "recall_at_20": 1.0,
+  "account_precision_at_20": 0.14237816764132555,
+  "correct_empty_answers": 0,
+  "absent_questions": 5,
+  "gold_paths_found": 5,
+  "path_questions": 5,
+  "cases": [
+    {
+      "case": 0,
+      "kind": "account",
+      "returned": 8,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.25,
+      "correct_empty": null
+    },
+    {
+      "case": 1,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 2,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 3,
+      "kind": "account",
+      "returned": 19,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.10526315789473684,
+      "correct_empty": null
+    },
+    {
+      "case": 4,
+      "kind": "account",
+      "returned": 19,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.10526315789473684,
+      "correct_empty": null
+    },
+    {
+      "case": 5,
+      "kind": "account",
+      "returned": 20,
+      "expected": 3,
+      "hits": 3,
+      "recall": 1.0,
+      "precision": 0.15,
+      "correct_empty": null
+    },
+    {
+      "case": 6,
+      "kind": "account",
+      "returned": 18,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1111111111111111,
+      "correct_empty": null
+    },
+    {
+      "case": 7,
+      "kind": "account",
+      "returned": 20,
+      "expected": 4,
+      "hits": 4,
+      "recall": 1.0,
+      "precision": 0.2,
+      "correct_empty": null
+    },
+    {
+      "case": 8,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 9,
+      "kind": "account",
+      "returned": 18,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1111111111111111,
+      "correct_empty": null
+    },
+    {
+      "case": 10,
+      "kind": "account",
+      "returned": 19,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.10526315789473684,
+      "correct_empty": null
+    },
+    {
+      "case": 11,
+      "kind": "account",
+      "returned": 20,
+      "expected": 3,
+      "hits": 3,
+      "recall": 1.0,
+      "precision": 0.15,
+      "correct_empty": null
+    },
+    {
+      "case": 12,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 13,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 14,
+      "kind": "account",
+      "returned": 20,
+      "expected": 4,
+      "hits": 4,
+      "recall": 1.0,
+      "precision": 0.2,
+      "correct_empty": null
+    },
+    {
+      "case": 15,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 16,
+      "kind": "account",
+      "returned": 20,
+      "expected": 3,
+      "hits": 3,
+      "recall": 1.0,
+      "precision": 0.15,
+      "correct_empty": null
+    },
+    {
+      "case": 17,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 18,
+      "kind": "account",
+      "returned": 4,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.5,
+      "correct_empty": null
+    },
+    {
+      "case": 19,
+      "kind": "account",
+      "returned": 20,
+      "expected": 5,
+      "hits": 5,
+      "recall": 1.0,
+      "precision": 0.25,
+      "correct_empty": null
+    },
+    {
+      "case": 20,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 21,
+      "kind": "account",
+      "returned": 20,
+      "expected": 3,
+      "hits": 3,
+      "recall": 1.0,
+      "precision": 0.15,
+      "correct_empty": null
+    },
+    {
+      "case": 22,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 23,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 24,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 25,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 26,
+      "kind": "account",
+      "returned": 12,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.16666666666666666,
+      "correct_empty": null
+    },
+    {
+      "case": 27,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 28,
+      "kind": "account",
+      "returned": 12,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.16666666666666666,
+      "correct_empty": null
+    },
+    {
+      "case": 29,
+      "kind": "account",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": 0.1,
+      "correct_empty": null
+    },
+    {
+      "case": 30,
+      "kind": "path",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": null,
+      "correct_empty": null,
+      "gold_path_found": true,
+      "path_search_truncated": true
+    },
+    {
+      "case": 31,
+      "kind": "path",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": null,
+      "correct_empty": null,
+      "gold_path_found": true,
+      "path_search_truncated": true
+    },
+    {
+      "case": 32,
+      "kind": "path",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": null,
+      "correct_empty": null,
+      "gold_path_found": true,
+      "path_search_truncated": true
+    },
+    {
+      "case": 33,
+      "kind": "path",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": null,
+      "correct_empty": null,
+      "gold_path_found": true,
+      "path_search_truncated": false
+    },
+    {
+      "case": 34,
+      "kind": "path",
+      "returned": 20,
+      "expected": 2,
+      "hits": 2,
+      "recall": 1.0,
+      "precision": null,
+      "correct_empty": null,
+      "gold_path_found": true,
+      "path_search_truncated": false
+    },
+    {
+      "case": 35,
+      "kind": "absent",
+      "returned": 20,
+      "expected": 0,
+      "hits": 0,
+      "recall": null,
+      "precision": null,
+      "correct_empty": false
+    },
+    {
+      "case": 36,
+      "kind": "absent",
+      "returned": 20,
+      "expected": 0,
+      "hits": 0,
+      "recall": null,
+      "precision": null,
+      "correct_empty": false
+    },
+    {
+      "case": 37,
+      "kind": "absent",
+      "returned": 20,
+      "expected": 0,
+      "hits": 0,
+      "recall": null,
+      "precision": null,
+      "correct_empty": false
+    },
+    {
+      "case": 38,
+      "kind": "absent",
+      "returned": 20,
+      "expected": 0,
+      "hits": 0,
+      "recall": null,
+      "precision": null,
+      "correct_empty": false
+    },
+    {
+      "case": 39,
+      "kind": "absent",
+      "returned": 20,
+      "expected": 0,
+      "hits": 0,
+      "recall": null,
+      "precision": null,
+      "correct_empty": false
+    }
+  ],
+  "limitations": [
+    "40 template-generated cases with source-derived gold; not human-reviewed generalization evidence.",
+    "Account questions allow all incident rows; path cases score one known valid path, not exhaustive relevance.",
+    "Absent-account cases measure retrieval emptiness, not live-agent abstention.",
+    "No live agent, laundering accuracy, or real financial narrative evaluation."
+  ]
+}

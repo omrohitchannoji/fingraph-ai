@@ -15,15 +15,15 @@ Preserve the CDAC hackathon work and first-place achievement. Demonstrate engine
 - [x] Create this implementation plan and progress tracker.
 - [x] Receive the user's explicit instruction to begin implementation (11 December 2026).
 
-**Current phase:** Dataset preparation. Local semantic API/dashboard verification and PostgreSQL integration checks have passed. Larger evaluation and live Bedrock verification remain pending.
+**Current phase:** IBM sample loaded and initial 40-question retrieval/graph benchmark recorded. Independent evaluation and live Bedrock verification remain pending.
 
 ### Authorized three-step batch — 13 December 2026
 User authorized continuing the next three steps without intermediate stops; commit/push each, stop after the third.
 1. [x] Select positive scenarios: 5792 total rows, including 21 laundering-labeled rows, with 20 positive anchor transfers and complete incident eligible-USD neighborhoods plus the 5000 benign component rows. Selection is label-stratified, not representative; full schemes may cross the boundary. Local artifacts: `runtime/aml/scenarios/`.
 2. [x] Loaded 5792 IBM records (5814 total including original fixtures). Semantic FAISS and spaCy ready; replay inserted zero duplicates; reconnect preserved records. Projection rebuild/import took 263.41 seconds. Aggregate evidence: `evaluation/results/ibm_import.json`. No live Bedrock call.
-3. [ ] Create and run an initial evidence-question benchmark, reporting limitations and failures.
+3. [x] Created 40 source-derived questions (30 account, 5 known paths, 5 absent accounts) and ran lexical and semantic retrieval. Both recall@20=1.0 on 35 positive cases; account precision@20=0.142378; graph gold paths=5/5. Absent-account correct emptiness: lexical 5/5, semantic 0/5. Reports: `evaluation/results/ibm_questions_*.json`. Template-generated calibration cases, not human-reviewed generalization evidence. No Bedrock or laundering-classifier evaluation.
 
-**Next action:** Select labeled scenarios from larger IBM networks to complement the benign connected sample, then prepare ingestion and reviewed evaluation questions. Wait for the user to continue.
+**Next action:** Fix direct-account retrieval precision and unknown-account handling exposed by the benchmark, then rerun frozen cases. Wait for the user to continue.
 
 The user authorized implementation on 11 December 2026. AWS resource purchases await an agreed budget; deployment is part of the final goal. Preserve the original database as a historical artifact.
 
@@ -31,7 +31,7 @@ The user authorized implementation on 11 December 2026. AWS resource purchases a
 
 **User checkpoint rule (12 December 2026):** Work on one clearly announced task at a time. When it is completed, update this tracker, report changes and verification to the user, and stop. Wait for the user's instruction to continue before starting the next task. If a task is blocked, report the blocker without marking it complete.
 
-**Current checkpoint:** Complete IBM source downloaded and a 5000-record connected benign sample prepared. Positive scenario selection, database loading and question benchmark creation remain pending. Stop after committing/pushing this checkpoint.
+**Current checkpoint:** Authorized three-step batch complete: scenario selection, PostgreSQL/semantic load and initial evidence benchmark. Stop after the third commit/push; do not fix benchmark findings until the user continues.
 
 ### 13 December 2026 — IBM dataset preparation checkpoint
 - [x] User authorized the larger dataset/evaluation approach after previously deferring it.
