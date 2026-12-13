@@ -1,0 +1,17 @@
+{
+  "import": {
+    "inserted": 5792,
+    "duplicates": 0,
+    "projection": "ready"
+  },
+  "replay": {
+    "inserted": 0,
+    "duplicates": 5792
+  },
+  "total_transactions": 5814,
+  "retrieval": "semantic_faiss",
+  "extraction": "ready",
+  "snapshot": "dff8745ebca03bc1a412534e3f25d1be470cd66dea91107ee7229a7214204cd8",
+  "elapsed_seconds": 263.41,
+  "scope": "Local PostgreSQL load, projection build, duplicate replay, reconnect persistence. No live Bedrock call."
+}

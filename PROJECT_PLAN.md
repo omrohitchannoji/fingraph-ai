@@ -20,7 +20,7 @@ Preserve the CDAC hackathon work and first-place achievement. Demonstrate engine
 ### Authorized three-step batch — 13 December 2026
 User authorized continuing the next three steps without intermediate stops; commit/push each, stop after the third.
 1. [x] Select positive scenarios: 5792 total rows, including 21 laundering-labeled rows, with 20 positive anchor transfers and complete incident eligible-USD neighborhoods plus the 5000 benign component rows. Selection is label-stratified, not representative; full schemes may cross the boundary. Local artifacts: `runtime/aml/scenarios/`.
-2. [ ] Load PostgreSQL and verify graph/index rebuild, replay and reconnect persistence.
+2. [x] Loaded 5792 IBM records (5814 total including original fixtures). Semantic FAISS and spaCy ready; replay inserted zero duplicates; reconnect preserved records. Projection rebuild/import took 263.41 seconds. Aggregate evidence: `evaluation/results/ibm_import.json`. No live Bedrock call.
 3. [ ] Create and run an initial evidence-question benchmark, reporting limitations and failures.
 
 **Next action:** Select labeled scenarios from larger IBM networks to complement the benign connected sample, then prepare ingestion and reviewed evaluation questions. Wait for the user to continue.
