@@ -21,7 +21,7 @@ Preserve the CDAC hackathon work and first-place achievement. Demonstrate engine
 User deferred Bedrock model/region/budget decisions and asked to focus elsewhere.
 1. [x] Read-only AWS preflight: credentials authenticate via STS, configured region us-east-1, model unset. No account identifiers/credentials printed; no inference or resource provisioning. Added optional identity verification to check_aws.
 2. [x] Applied FinGraph AI branding to dashboard wordmark, browser title, frontend package, API title and README; updated evaluation wording. TypeScript/Vite production build verified.
-3. [ ] Harden and verify API dependency-failure responses and protected-input behavior.
+3. [x] Projection failures now return safe JSON 503 across evidence endpoints; startup/refresh logs show exception type without sensitive details. Unicode authorization values are rejected safely. Injected-dependency HTTP checks verify health, auth/input validation and investigation slot recovery; all 26 API/core/import checks passed. Restricted runner stalled; elevated rerun completed in 2.54 seconds. No live AWS inference or database outages were triggered.
 Paid inference and cloud deployment remain deferred. Stop after the third commit/push.
 
 ### Authorized retrieval-fix batch — 13 December 2026
@@ -36,7 +36,7 @@ User authorized continuing the next three steps without intermediate stops; comm
 2. [x] Loaded 5792 IBM records (5814 total including original fixtures). Semantic FAISS and spaCy ready; replay inserted zero duplicates; reconnect preserved records. Projection rebuild/import took 263.41 seconds. Aggregate evidence: `evaluation/results/ibm_import.json`. No live Bedrock call.
 3. [x] Created 40 source-derived questions (30 account, 5 known paths, 5 absent accounts) and ran lexical and semantic retrieval. Both recall@20=1.0 on 35 positive cases; account precision@20=0.142378; graph gold paths=5/5. Absent-account correct emptiness: lexical 5/5, semantic 0/5. Reports: `evaluation/results/ibm_questions_*.json`. Template-generated calibration cases, not human-reviewed generalization evidence. No Bedrock or laundering-classifier evaluation.
 
-**Next action:** Prepare live Bedrock configuration/verification and broaden independent question coverage. Model/region/inference-budget decisions remain pending. Wait for the user to continue.
+**Next action:** Continue local release work (container packaging, startup performance and dashboard verification) when requested. Bedrock model/region/budget and paid cloud work are explicitly deferred by the user.
 
 The user authorized implementation on 11 December 2026. AWS resource purchases await an agreed budget; deployment is part of the final goal. Preserve the original database as a historical artifact.
 
@@ -44,7 +44,7 @@ The user authorized implementation on 11 December 2026. AWS resource purchases a
 
 **User checkpoint rule (12 December 2026):** Work on one clearly announced task at a time. When it is completed, update this tracker, report changes and verification to the user, and stop. Wait for the user's instruction to continue before starting the next task. If a task is blocked, report the blocker without marking it complete.
 
-**Current checkpoint:** Second three-step batch complete: direct-account scope, unknown-account guard and frozen benchmark comparison. Stop after the third commit/push.
+**Current checkpoint:** Local-readiness batch complete: read-only AWS identity preflight, FinGraph AI branding, and API failure handling. Stop after the third commit/push. No paid inference or cloud resources authorized in this batch.
 
 ### 13 December 2026 — IBM dataset preparation checkpoint
 - [x] User authorized the larger dataset/evaluation approach after previously deferring it.

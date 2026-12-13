@@ -1,4 +1,5 @@
 import secrets
+import logging
 import threading
 import time
 from collections import defaultdict, deque
@@ -9,7 +10,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.config import settings
 from app.db import Ledger
 from app.schema import Transaction, InvestigationRequest, ScanArgs
-from app.service import Service
+from app.service import Service, ProjectionUnavailable
 from app.detectors import scan
 
 config = settings()
@@ -21,8 +22,8 @@ async def lifespan(application):
     # Liveness remains available when external dependencies fail; readiness reports the failure.
     try:
         service.refresh()
-    except Exception:
-        pass
+    except Exception as exc:
+        logging.getLogger(__name__).warning('Initial projection unavailable (%s)', type(exc).__name__)
     yield
     service.ledger.engine.dispose()
 
@@ -39,8 +40,14 @@ async def database_error(request, exc):
     return JSONResponse(status_code=503, content={'detail': 'PostgreSQL is unavailable or migrations have not run.'})
 
 
+@app.exception_handler(ProjectionUnavailable)
+async def projection_error(request, exc):
+    from fastapi.responses import JSONResponse
+    return JSONResponse(status_code=503, content={'detail': 'Transaction evidence is temporarily unavailable. Try again later.'})
+
+
 def admin(authorization: str = Header(default='')):
-    if not config.admin_token or not secrets.compare_digest(authorization, 'Bearer ' + config.admin_token):
+    if not config.admin_token or not secrets.compare_digest(authorization.encode('utf-8'), ('Bearer ' + config.admin_token).encode('utf-8')):
         raise HTTPException(401, 'Administrator token required')
 
 

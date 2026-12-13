@@ -9,6 +9,7 @@ A financial investigation portfolio application using React, FastAPI, PostgreSQL
 - React TypeScript/Vite build passed; the local dashboard displayed API evidence in browser testing.
 - Live Bedrock inference and AWS deployment have **not** been verified. Model availability is shown separately from code support.
 - Evaluation includes a 40-question IBM synthetic calibration benchmark with preserved before/after results. It does not establish real-world fraud accuracy. See evaluation/IBM_BENCHMARK.md.
+- API/core/import regression suite: 26 checks passed, including safe dependency-failure responses, protected-input validation and investigation-slot recovery using injected dependencies. Live Bedrock and cloud setup are deferred.
 
 ## Architecture
 

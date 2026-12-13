@@ -1,8 +1,13 @@
 import threading
+import logging
 from app.graph import Graph
 from app.retrieval import Retriever
 from app.enrichment import Enricher
 from app.agent import Investigator
+
+
+class ProjectionUnavailable(RuntimeError):
+    """Safe public boundary for failed database/graph/index refresh."""
 
 
 class Service:
@@ -25,7 +30,11 @@ class Service:
             self.graph = graph; self.retriever = retriever
 
     def snapshot(self):
-        self.refresh()
+        try:
+            self.refresh()
+        except Exception as exc:
+            logging.getLogger(__name__).warning('Projection refresh failed (%s)', type(exc).__name__)
+            raise ProjectionUnavailable('Transaction evidence is temporarily unavailable. Try again later.') from exc
         with self.lock:
             return self.graph, self.retriever
 
